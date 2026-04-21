@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>专业焦虑评估系统 · 双阶深度测评</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #f4f7fc;
+      font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      padding: 24px 16px;
+      color: #1e2f4e;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 16px 40px rgba(0, 20, 40, 0.08);
+      padding: 36px 32px;
+    }
+    h1 {
+      font-weight: 650;
+      font-size: 2.3rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+      color: #0a2647;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      background: #cbddec;
+      padding: 6px 14px;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #1e3a6b;
+    }
+    .subhead {
+      font-size: 1rem;
+      color: #5b6f88;
+      border-left: 5px solid #7c9cbf;
+      padding-left: 20px;
+      margin-bottom: 30px;
+      font-weight: 400;
+    }
+    .phase-card {
+      background: #f9fcff;
+      border-radius: 24px;
+      padding: 0 0 8px 0;
+      margin-bottom: 32px;
+      border: 1px solid #d9e6f2;
+    }
+    .phase-header {
+      background: #e3edf8;
+      padding: 18px 24px;
+      border-radius: 24px 24px 12px 12px;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: #1a3d62;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .instruction {
+      background: #ffffffd6;
+      padding: 18px 24px;
+      border-radius: 0 0 18px 18px;
+      font-size: 0.98rem;
+      color: #1e3a6b;
+    }
+    .test-section {
+      padding: 6px 6px 6px 6px;
+    }
+    .question-item {
+      background: #ffffff;
+      border: 1px solid #e1e9f2;
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 10px;
+      transition: background 0.15s;
+    }
+    .q-header {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+    .q-num {
+      font-weight: 700;
+      background: #1e3a6b;
+      color: white;
+      min-width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 32px;
+      font-size: 0.9rem;
+      margin-right: 14px;
+    }
+    .q-text {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #0b2a4a;
+    }
+    .reverse-badge {
+      background: #f0b37b;
+      color: #1e2f4e;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 30px;
+      margin-left: 12px;
+      white-space: nowrap;
+    }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      padding-left: 46px;
+    }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.98rem;
+    }
+    .option input {
+      accent-color: #2a6291;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 0 8px;
+    }
+    .btn {
+      background: white;
+      border: 1.5px solid #b7c9dd;
+      padding: 12px 28px;
+      border-radius: 48px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1e3a6b;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #1e3a6b;
+      border-color: #1e3a6b;
+      color: white;
+      box-shadow: 0 6px 12px rgba(26, 67, 113, 0.15);
+    }
+    .btn-primary:hover {
+      background: #12315a;
+    }
+    .btn-outline {
+      border: 1.5px solid #1e3a6b;
+      background: transparent;
+      color: #1e3a6b;
+    }
+    .result-panel {
+      margin-top: 28px;
+      background: #f3f9ff;
+      border-radius: 24px;
+      padding: 22px 26px;
+    }
+    .score-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px 50px;
+      align-items: baseline;
+    }
+    .score-value {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #0a2647;
+    }
+    .grade-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+    .suggestion {
+      background: #e6eff9;
+      padding: 18px 22px;
+      border-radius: 18px;
+      margin-top: 18px;
+    }
+    .deep-panel {
+      margin-top: 30px;
+      border-top: 3px solid #9fb9d4;
+      padding-top: 20px;
+    }
+    .dimension-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .dim-card {
+      background: white;
+      border-radius: 18px;
+      padding: 18px 12px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+      border: 1px solid #d4e2f0;
+    }
+    .dim-score {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #1e3a6b;
+    }
+    .dim-name {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .therapy-box {
+      background: #ffffffd0;
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px 0;
+      border-left: 6px solid #517ea8;
+    }
+    .incomplete-msg {
+      color: #b13e3e;
+      font-weight: 500;
+    }
+    .collapsible {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+    }
+    .collapsible.show {
+      max-height: 8000px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #c5d6e6;
+      margin: 24px 0;
+    }
+    .interpret-text {
+      background: white;
+      padding: 18px 20px;
+      border-radius: 18px;
+      margin: 18px 0;
+      line-height: 1.6;
+    }
+    .therapy-detail {
+      margin-top: 16px;
+      padding-left: 8px;
+    }
+    .therapy-detail li {
+      margin-bottom: 12px;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 20px 16px; }
+      .options { padding-left: 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🧠 专业焦虑评估系统 
+    <span class="badge">筛查+深度双阶</span>
+  </h1>
+  <div class="subhead">第一阶段 SAS快速筛查 · 第二阶段 多维深度分析（基于DSM-5框架）</div>
+
+  <!-- ========= 第一阶段：SAS ========= -->
+  <div class="phase-card">
+    <div class="phase-header">📋 第一阶段 · 焦虑自评量表 (SAS)</div>
+    <div class="instruction">
+      <strong>指导语：</strong>根据最近一周感受作答。带 <span style="background:#f0b37b; padding:2px 8px; border-radius:20px;">反向计分</span> 题目已自动转换。
+    </div>
+    <div class="test-section" id="sasContainer"></div>
+    <div style="padding: 0 20px 20px;">
+      <div class="action-bar">
+        <div>
+          <button class="btn btn-primary" id="submitSasBtn">✓ 完成SAS并查看结果</button>
+          <button class="btn btn-outline" id="resetSasBtn">↻ 重置</button>
+        </div>
+        <span id="sasHint" class="incomplete-msg"></span>
+      </div>
+      <div id="sasResultPanel" class="result-panel" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- ========= 第二阶段：深度评估（初始折叠） ========= -->
+  <div id="deepSection" class="collapsible">
+    <div class="phase-card" style="margin-top: 8px;">
+      <div class="phase-header">🔬 第二阶段 · 焦虑多维深度评估（专业扩展版）</div>
+      <div class="instruction">
+        <strong>指导语：</strong>本量表包含30题，评估过去两周的状况。请按0-4级评分：<br>
+        <span style="display: inline-block; margin-right: 20px;">0 = 完全没有</span>
+        <span style="display: inline-block; margin-right: 20px;">1 = 少数几天</span>
+        <span style="display: inline-block; margin-right: 20px;">2 = 一半以上日子</span>
+        <span style="display: inline-block; margin-right: 20px;">3 = 几乎每天</span>
+        <span>4 = 持续存在，严重影响</span>
+      </div>
+      <div class="test-section" id="deepContainer"></div>
+      <div style="padding: 0 20px 20px;">
+        <div class="action-bar">
+          <button class="btn btn-primary" id="submitDeepBtn">📊 生成深度分析报告</button>
+          <button class="btn btn-outline" id="resetDeepBtn">↻ 清空深度问卷</button>
+        </div>
+        <span id="deepHint" class="incomplete-msg"></span>
+        <div id="deepResultPanel" class="result-panel" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+  <footer style="margin-top: 20px; font-size: 0.8rem; color: #6f8aac;">© 专业心理咨询工具 · 结果仅供临床参考，不能替代诊断</footer>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+
+    // ---------- SAS 题库 (20题) ----------
+    const sasQuestions = [
+      { text: "我觉得比平时更容易紧张和着急。", reverse: false },
+      { text: "我无缘无故地感到害怕。", reverse: false },
+      { text: "我容易心里烦乱或觉得惊恐。", reverse: false },
+      { text: "我觉得我可能将要发疯。", reverse: false },
+      { text: "我觉得一切都很好，也不会发生什么不幸。", reverse: true },
+      { text: "我手脚发抖打颤。", reverse: false },
+      { text: "我因为头痛、颈痛和背痛而苦恼。", reverse: false },
+      { text: "我感觉容易衰弱和疲乏。", reverse: false },
+      { text: "我觉得心平气和，并且容易安静坐着。", reverse: true },
+      { text: "我觉得心跳得很快。", reverse: false },
+      { text: "我因为一阵阵头晕而苦恼。", reverse: false },
+      { text: "我有晕倒发作，或觉得要晕倒似的。", reverse: false },
+      { text: "我吸气呼气都感到很容易。", reverse: true },
+      { text: "我的手脚麻木和刺痛。", reverse: false },
+      { text: "我因为胃痛和消化不良而苦恼。", reverse: false },
+      { text: "我常常要小便。", reverse: false },
+      { text: "我的手常常是干燥温暖的。", reverse: true },
+      { text: "我脸红发热。", reverse: false },
+      { text: "我容易入睡并且一夜睡得很好。", reverse: true },
+      { text: "我做恶梦。", reverse: false }
+    ];
+    const sasOptions = ["没有或很少时间", "小部分时间", "相当多时间", "绝大部分时间"];
+    const sasRawVals = [1,2,3,4];
+    const reverseMap = {1:4,2:3,3:2,4:1};
+
+    const sasContainer = document.getElementById('sasContainer');
+    function renderSAS() {
+      let html = '';
+      sasQuestions.forEach((q, i) => {
+        const revBadge = q.reverse ? '<span class="reverse-badge">反向计分</span>' : '';
+        html += `<div class="question-item" data-sasidx="${i}">`;
+        html += `<div class="q-header"><span class="q-num">${i+1}</span><span class="q-text">${q.text} ${revBadge}</span></div>`;
+        html += `<div class="options">`;
+        sasOptions.forEach((opt, optIdx) => {
+          html += `<label class="option"><input type="radio" name="sas_q${i}" value="${sasRawVals[optIdx]}"> ${String.fromCharCode(65+optIdx)}. ${opt}</label>`;
+        });
+        html += `</div></div>`;
+      });
+      sasContainer.innerHTML = html;
+    }
+    renderSAS();
+
+    function computeSAS() {
+      let raw = 0, allOk = true;
+      for (let i=0; i<sasQuestions.length; i++) {
+        const radios = document.getElementsByName(`sas_q${i}`);
+        let selected = null;
+        for (let r of radios) if(r.checked) { selected = parseInt(r.value); break; }
+        if (selected === null) { allOk = false; continue; }
+        let score = selected;
+        if (sasQuestions[i].reverse) score = reverseMap[selected];
+        raw += score;
+      }
+      return { raw, allOk, std: Math.round(raw * 1.25) };
+    }
+
+    function displaySASResult(raw, std) {
+      let grade, desc, sug;
+      if (std < 50) { grade='🟢 正常范围'; desc='无明显焦虑情绪，生活适应良好。'; sug='无需特殊干预，保持健康生活方式。'; }
+      else if (std < 60) { grade='🟡 轻度焦虑'; desc='存在轻度的紧张、担忧或躯体不适。'; sug='适合短程心理咨询，结合放松训练。'; }
+      else if (std < 70) { grade='🟠 中度焦虑'; desc='焦虑症状明显，伴躯体不适，工作效率下降。'; sug='建议转介精神科会诊，联合CBT治疗。'; }
+      else { grade='🔴 重度焦虑'; desc='焦虑弥漫且严重，社会功能显著受损。'; sug='必须立即转诊精神科，评估风险。'; }
+      const panel = document.getElementById('sasResultPanel');
+      panel.style.display = 'block';
+      panel.innerHTML = `
+        <div class="score-row"><span>原始分: <strong class="score-value">${raw}</strong>/80    标准分: <strong class="score-value">${std}</strong></span></div>
+        <div class="grade-title" style="font-size:1.4rem; margin:12px 0 8px;">${grade}</div>
+        <div>${desc}</div>
+        <div class="suggestion">💡 ${sug}</div>
+      `;
+      const deepSec = document.getElementById('deepSection');
+      if (std >= 50) {
+        deepSec.classList.add('show');
+        setTimeout(() => deepSec.scrollIntoView({behavior:'smooth', block:'nearest'}), 100);
+      } else {
+        deepSec.classList.remove('show');
+      }
+    }
+
+    document.getElementById('submitSasBtn').addEventListener('click', ()=>{
+      document.getElementById('sasHint').innerText = '';
+      const { raw, allOk, std } = computeSAS();
+      if (!allOk) { document.getElementById('sasHint').innerText = '⚠️ 请完成全部20题'; return; }
+      displaySASResult(raw, std);
+    });
+    document.getElementById('resetSasBtn').addEventListener('click', ()=>{
+      for (let i=0; i<sasQuestions.length; i++) 
+        document.getElementsByName(`sas_q${i}`).forEach(r=>r.checked=false);
+      document.getElementById('sasResultPanel').style.display='none';
+      document.getElementById('sasHint').innerText='';
+    });
+
+    // ---------- 深度评估 30题 (按维度) ----------
+    const deepQuestions = [
+      { text:"感到紧张、焦虑或烦躁不安", dim:"情绪" },
+      { text:"无法停止或控制担忧", dim:"情绪" },
+      { text:"对各种各样的事情过度担心", dim:"情绪" },
+      { text:"难以放松下来", dim:"情绪" },
+      { text:"坐立不安，很难安静坐着", dim:"情绪" },
+      { text:"变得容易烦恼或急躁", dim:"情绪" },
+      { text:"害怕会有可怕的事情发生", dim:"情绪" },
+      { text:"情绪低落或感到无望 (焦虑常伴抑郁)", dim:"情绪" },
+      { text:"心跳加速、心悸或胸痛", dim:"躯体" },
+      { text:"呼吸急促或窒息感", dim:"躯体" },
+      { text:"头晕、站不稳或昏厥感", dim:"躯体" },
+      { text:"口干、恶心或腹部不适", dim:"躯体" },
+      { text:"肌肉紧张、酸痛或颤抖", dim:"躯体" },
+      { text:"出汗、发冷或潮热", dim:"躯体" },
+      { text:"睡眠困难 (难入睡、易醒、多梦)", dim:"躯体" },
+      { text:"疲劳、精力不足", dim:"躯体" },
+      { text:"手脚发麻或刺痛感", dim:"躯体" },
+      { text:"频繁想要小便", dim:"躯体" },
+      { text:"注意力难以集中，脑中空白", dim:"认知" },
+      { text:"反复思考同一个问题，难以摆脱", dim:"认知" },
+      { text:"担心自己失控或发疯", dim:"认知" },
+      { text:"对日常决定犹豫不决", dim:"认知" },
+      { text:"对他人评价或眼光过度敏感", dim:"认知" },
+      { text:"灾难化思维 (总往最坏处想)", dim:"认知" },
+      { text:"回避某些场合或社交活动", dim:"行为" },
+      { text:"反复检查、寻求保证", dim:"行为" },
+      { text:"因焦虑而拖延重要事务", dim:"行为" },
+      { text:"依赖酒精、药物或食物缓解紧张", dim:"行为" },
+      { text:"与人相处时感到不自在、想逃离", dim:"行为" },
+      { text:"因为害怕而限制日常活动", dim:"行为" }
+    ];
+    const deepOptions = ["0-完全没有","1-少数几天","2-一半以上日子","3-几乎每天","4-持续严重影响"];
+    
+    const deepContainer = document.getElementById('deepContainer');
+    function renderDeep() {
+      let html = '';
+      deepQuestions.forEach((q, idx) => {
+        html += `<div class="question-item" data-deepidx="${idx}">`;
+        html += `<div class="q-header"><span class="q-num">${idx+1}</span><span class="q-text">${q.text}</span></div>`;
+        html += `<div class="options">`;
+        deepOptions.forEach((opt, optVal) => {
+          html += `<label class="option"><input type="radio" name="deep_q${idx}" value="${optVal}"> ${opt}</label>`;
+        });
+        html += `</div></div>`;
+      });
+      deepContainer.innerHTML = html;
+    }
+    renderDeep();
+
+    function computeDeep() {
+      let total=0, dims={情绪:0,躯体:0,认知:0,行为:0};
+      let allOk=true;
+      for (let i=0; i<deepQuestions.length; i++) {
+        const radios = document.getElementsByName(`deep_q${i}`);
+        let sel=null;
+        for (let r of radios) if(r.checked) { sel=parseInt(r.value); break; }
+        if (sel===null) { allOk=false; continue; }
+        total += sel;
+        const d = deepQuestions[i].dim;
+        dims[d] += sel;
+      }
+      return { total, dims, allOk, maxTotal: deepQuestions.length*4 };
+    }
+
+    // ---------- 详细的维度解读函数 ----------
+    function interpretDimension(name, score, maxScore) {
+      const ratio = score / maxScore;
+      if (name === '情绪') {
+        if (ratio < 0.25) return '情绪状态平稳，近期未出现明显的焦虑或烦躁情绪，内心较为安宁。';
+        if (ratio < 0.45) return '存在轻度的情绪波动，偶尔感到紧张或担忧，但尚在可控范围内。';
+        if (ratio < 0.65) return '情绪困扰较为明显，经常感到焦虑、烦躁或情绪低落，对日常生活造成一定影响。';
+        return '情绪处于高度唤起状态，持续的紧张、担忧或无助感显著，可能存在共病抑郁风险。';
+      }
+      if (name === '躯体') {
+        if (ratio < 0.25) return '无明显躯体不适，自主神经系统相对稳定。';
+        if (ratio < 0.45) return '出现一些轻微的身体反应（如偶尔心慌、肌肉紧绷），可能与压力相关。';
+        if (ratio < 0.65) return '躯体化症状较突出，常有心悸、头晕、胃肠不适等，提示焦虑已通过身体表达。';
+        return '躯体症状严重且频繁，可能存在惊恐发作倾向或躯体形式障碍，需医学排查。';
+      }
+      if (name === '认知') {
+        if (ratio < 0.25) return '认知功能良好，思维清晰，较少陷入负性思维循环。';
+        if (ratio < 0.45) return '有时会过度思考或担忧，注意力偶有不集中，但能自我调整。';
+        if (ratio < 0.65) return '存在明显的认知扭曲（如灾难化、反刍思维），决策困难，脑中常有“空白”感。';
+        return '认知偏差严重，持续的侵入性思维或失控恐惧，严重影响判断与专注力。';
+      }
+      if (name === '行为') {
+        if (ratio < 0.25) return '行为模式健康，能够正常参与社交与日常活动，无明显回避。';
+        if (ratio < 0.45) return '出现轻微的回避倾向或拖延，但整体社会功能保持。';
+        if (ratio < 0.65) return '回避行为增多，常取消计划、反复寻求确认，社会功能开始受损。';
+        return '严重的行为退缩或强迫性仪式行为，日常生活受到显著限制，可能符合焦虑障碍诊断。';
+      }
+      return '';
+    }
+
+    // ---------- 详细的总分等级描述与疗愈方案生成 ----------
+    function generateDetailedReport(total, dims, maxTotal) {
+      const percent = (total / maxTotal * 100).toFixed(1);
+      
+      // 总分等级详细描述
+      let levelTitle = '', levelDesc = '';
+      if (total < 20) {
+        levelTitle = '🟢 无临床意义焦虑';
+        levelDesc = '您的得分在正常范围内，表明近期没有显著的焦虑症状。您可能正经历日常的压力，但能够有效应对。请继续保持健康的生活节律，留意压力信号。';
+      } else if (total < 35) {
+        levelTitle = '🟡 轻度焦虑倾向';
+        levelDesc = '得分提示存在轻度的焦虑情绪或躯体不适，尚未达到临床焦虑障碍的程度，但已对生活质量产生轻微影响。建议主动进行压力管理与自我关怀。';
+      } else if (total < 55) {
+        levelTitle = '🟠 中度焦虑';
+        levelDesc = '您的得分表明焦虑症状已达到中度水平，情绪、躯体或认知方面存在明显困扰，可能已经影响到工作、社交或睡眠。建议寻求专业心理咨询，并结合下述自助策略进行系统调整。';
+      } else if (total < 75) {
+        levelTitle = '🔴 中重度焦虑';
+        levelDesc = '得分较高，提示焦虑症状广泛且强度较大，可能符合广泛性焦虑障碍或惊恐障碍的临床特征。社会功能受损较为明显，强烈建议尽快预约精神科医生或心理治疗师进行全面评估。';
+      } else {
+        levelTitle = '⚫ 重度焦虑';
+        levelDesc = '您的得分非常高，表明焦虑情绪已严重干扰日常生活，可能存在急性痛苦或功能丧失。请务必立即联系心理健康专业人士（精神科医师/心理危机干预热线），获得及时的支持与治疗。';
+      }
+
+      // 分维度详细解读
+      const dimMax = {情绪:32, 躯体:40, 认知:24, 行为:24};
+      const dimInterpret = {};
+      for (let d in dims) {
+        dimInterpret[d] = interpretDimension(d, dims[d], dimMax[d]);
+      }
+
+      // 识别最突出维度
+      const sorted = Object.entries(dims).sort((a,b) => (b[1]/dimMax[b[0]]) - (a[1]/dimMax[a[0]]));
+      const topDim = sorted[0][0];
+
+      // 综合疗愈方案 (结构化、详细)
+      let therapyHTML = `
+        <div class="therapy-box">
+          <strong style="font-size:1.1rem;">🧘 个性化疗愈方案</strong>
+          <div style="margin-top:16px;">
+      `;
+
+      // 基础通用建议
+      therapyHTML += `<p><strong>🌿 基础自我调节（适用于所有焦虑水平）</strong></p><ul class="therapy-detail">`;
+      therapyHTML += `<li><strong>腹式呼吸法：</strong>每天3次，每次5分钟。用鼻子深吸气4秒，屏息2秒，用嘴缓慢呼气6秒。可在感到紧张时即时使用。</li>`;
+      therapyHTML += `<li><strong>规律作息：</strong>固定起床与入睡时间，避免睡前使用电子屏幕，建立“睡眠缓冲期”（睡前1小时进行放松阅读或听轻音乐）。</li>`;
+      therapyHTML += `<li><strong>有氧运动：</strong>每周至少150分钟中等强度运动（如快走、游泳、骑行），运动能显著降低皮质醇水平。</li>`;
+      therapyHTML += `</ul>`;
+
+      // 根据总分等级追加
+      if (total >= 35) {
+        therapyHTML += `<p><strong>📘 中度及以上焦虑 · 核心干预技术</strong></p><ul class="therapy-detail">`;
+        therapyHTML += `<li><strong>认知重构（CBT核心技术）：</strong>使用“思维记录表”捕捉自动负性思维，问自己：“支持这个想法的证据是什么？反对的证据是什么？最坏的结果真的会发生吗？如果发生了我能如何应对？”</li>`;
+        therapyHTML += `<li><strong>渐进式肌肉放松（PMR）：</strong>每日一次，跟随音频引导，依次紧张再放松全身各大肌群（手→手臂→肩→面部→颈→胸→腹→腿→脚），每次15-20分钟。</li>`;
+        therapyHTML += `<li><strong>正念呼吸练习：</strong>使用“正念冥想”APP（如Headspace、Now冥想），从5分钟/天开始，观察呼吸与身体感受而不评判。</li>`;
+        therapyHTML += `</ul>`;
+      }
+
+      if (total >= 55) {
+        therapyHTML += `<p><strong>⚠️ 中重度及以上 · 强化干预与专业求助</strong></p><ul class="therapy-detail">`;
+        therapyHTML += `<li><strong>暴露与反应预防（ERP）：</strong>若存在明显回避行为，建议在治疗师指导下建立“恐惧等级清单”，从低焦虑情境开始逐步暴露，阻断回避循环。</li>`;
+        therapyHTML += `<li><strong>药物治疗咨询：</strong>SSRI类药物（如舍曲林、艾司西酞普兰）是焦虑障碍的一线用药，需由精神科医师评估后使用，通常4-6周起效。</li>`;
+        therapyHTML += `<li><strong>专业心理治疗：</strong>推荐接受每周一次的认知行为治疗（CBT）或接纳承诺疗法（ACT），通常8-20次为一个疗程。</li>`;
+        therapyHTML += `<li><strong>社会支持系统：</strong>与信任的家人朋友分享感受，加入焦虑支持团体（线上或线下），减少病耻感。</li>`;
+        therapyHTML += `</ul>`;
+      }
+
+      // 针对突出维度的专项建议
+      therapyHTML += `<p><strong>🎯 针对「${topDim}维度」的强化建议</strong></p><ul class="therapy-detail">`;
+      if (topDim === '情绪') {
+        therapyHTML += `<li><strong>情绪日记：</strong>每天记录情绪变化及触发事件，用1-10分评估强度，识别情绪模式。</li>`;
+        therapyHTML += `<li><strong>自我慈悲练习：</strong>当感到焦虑时，对自己说：“此刻我感到焦虑，这是很多人都会经历的痛苦，愿我善待自己”。</li>`;
+        therapyHTML += `<li><strong>艺术表达：</strong>通过绘画、音乐或写作释放压抑的情感。</li>`;
+      } else if (topDim === '躯体') {
+        therapyHTML += `<li><strong>身体扫描冥想：</strong>睡前进行，将注意力依次带到身体各部位，觉察紧张感并主动放松。</li>`;
+        therapyHTML += `<li><strong>减少刺激物：</strong>限制咖啡因、酒精、尼古丁摄入，这些物质会加剧心悸和紧张。</li>`;
+        therapyHTML += `<li><strong>温水浴/热敷：</strong>帮助缓解肌肉酸痛，降低交感神经兴奋。</li>`;
+      } else if (topDim === '认知') {
+        therapyHTML += `<li><strong>担忧时间技术：</strong>每天设定固定15分钟“担忧时间”，其他时间出现担忧时告诉自己“留到担忧时间再处理”。</li>`;
+        therapyHTML += `<li><strong>去灾难化练习：</strong>写下最坏情境，然后分析实际发生概率及应对资源，通常会发现恐惧被夸大。</li>`;
+        therapyHTML += `<li><strong>注意力训练：</strong>使用“舒尔特方格”或专注类游戏提升注意控制力。</li>`;
+      } else if (topDim === '行为') {
+        therapyHTML += `<li><strong>行为激活：</strong>即使没有动力，也坚持安排并执行少量愉悦或成就感活动（如散步10分钟、整理书桌）。</li>`;
+        therapyHTML += `<li><strong>减少安全行为：</strong>逐步减少反复检查、寻求保证等行为，记录焦虑变化，验证“不检查也不会出事”。</li>`;
+        therapyHTML += `<li><strong>社交技能训练：</strong>在低压力社交中练习眼神接触、简短对话，逐步重建社交信心。</li>`;
+      }
+      therapyHTML += `</ul>`;
+
+      // 资源推荐
+      therapyHTML += `<p><strong>📚 推荐资源</strong></p><ul>`;
+      therapyHTML += `<li>书籍：《焦虑症与恐惧症手册》（艾德蒙·伯恩）、《正念：此刻是一枝花》（乔·卡巴金）</li>`;
+      therapyHTML += `<li>线上课程：中国大学MOOC《心理健康与压力管理》、KnowYourself自助练习</li>`;
+      therapyHTML += `<li>紧急热线：希望24热线 400-161-9995；北京心理危机干预中心 010-82951332</li>`;
+      therapyHTML += `</ul>`;
+      therapyHTML += `</div></div>`;
+
+      // 组装完整报告
+      return { levelTitle, levelDesc, dimInterpret, therapyHTML, dims, dimMax };
+    }
+
+    function displayDeepResult(total, dims, maxTotal) {
+      const report = generateDetailedReport(total, dims, maxTotal);
+      const panel = document.getElementById('deepResultPanel');
+      const percent = (total / maxTotal * 100).toFixed(1);
+
+      // 维度卡片HTML
+      let dimCardsHTML = '';
+      const dimNames = {情绪:'😟 情绪',躯体:'❤️ 躯体',认知:'🧩 认知',行为:'🚶 行为'};
+      const dimMax = {情绪:32,躯体:40,认知:24,行为:24};
+      for (let d in dims) {
+        dimCardsHTML += `<div class="dim-card"><div class="dim-name">${dimNames[d]}</div><div class="dim-score">${dims[d]}</div><div style="font-size:0.8rem;">/ ${dimMax[d]}</div></div>`;
+      }
+
+      // 维度详细解读段落
+      let dimDetailHTML = '';
+      for (let d in dims) {
+        dimDetailHTML += `<p><strong>${dimNames[d]}：</strong>${report.dimInterpret[d]}</p>`;
+      }
+
+      panel.style.display = 'block';
+      panel.innerHTML = `
+        <div style="display:flex; align-items:baseline; gap:20px; flex-wrap:wrap; margin-bottom:16px;">
+          <span style="font-size:2.2rem; font-weight:700;">总分 ${total}</span>
+          <span>（满分120，百分比 ${percent}%）</span>
+        </div>
+        <div class="grade-title" style="font-size:1.6rem; margin-bottom:10px;">${report.levelTitle}</div>
+        <div class="interpret-text">${report.levelDesc}</div>
+        
+        <div style="margin: 20px 0 10px;"><strong>📊 各维度得分</strong></div>
+        <div class="dimension-grid">
+          ${dimCardsHTML}
+        </div>
+        
+        <div class="interpret-text" style="margin-top:5px;">
+          <strong>🔍 维度详细解读</strong>
+          ${dimDetailHTML}
+        </div>
+        
+        ${report.therapyHTML}
+        
+        <div style="margin-top:16px; padding:12px; background:#fce4d6; border-radius:16px; color:#5d3a1a;">
+          <strong>⏱️ 后续步骤建议：</strong> 若总分≥55或任一维度分超过满分的65%，建议在2周内预约专业心理评估。您可以将此报告作为与咨询师/医生沟通的参考材料。
+        </div>
+      `;
+    }
+
+    document.getElementById('submitDeepBtn').addEventListener('click', ()=>{
+      document.getElementById('deepHint').innerText = '';
+      const { total, dims, allOk, maxTotal } = computeDeep();
+      if (!allOk) { document.getElementById('deepHint').innerText = '⚠️ 请完成全部30题'; return; }
+      displayDeepResult(total, dims, maxTotal);
+    });
+    document.getElementById('resetDeepBtn').addEventListener('click', ()=>{
+      for (let i=0; i<deepQuestions.length; i++) 
+        document.getElementsByName(`deep_q${i}`).forEach(r=>r.checked=false);
+      document.getElementById('deepResultPanel').style.display='none';
+      document.getElementById('deepHint').innerText='';
+    });
+
+  })();
+</script>
+</body>
+</html>
